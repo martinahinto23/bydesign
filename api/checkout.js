@@ -141,7 +141,6 @@ module.exports = async function handler(req, res) {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       allowed_payment_method_types: ["card"],
-            payment_method_types: ["card"],
       allow_promotion_codes: to.country_code === "US", // codes only on US orders, where the margin is known
       line_items: [
         ...lineItems.map(({ price_cents_each, ...rest }) => rest),
